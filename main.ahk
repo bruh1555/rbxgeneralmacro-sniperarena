@@ -208,9 +208,9 @@ ExecuteAction(ActionName, *) {
         case "Turn180":
             DllCall("mouse_event", "UInt", 0x0001, "Int", TurnAmt, "Int", 0, "UInt", 0, "UPtr", 0)
         case "Turn360":
-            Loop, 2 {
+            Loop 2 {
                 DllCall("mouse_event", "UInt", 0x0001, "Int", TurnAmt, "Int", 0, "UInt", 0, "UPtr", 0)
-                Sleep 10 ;
+                Sleep 10
             }
     }
 }
