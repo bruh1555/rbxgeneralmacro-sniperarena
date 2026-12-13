@@ -1,4 +1,14 @@
-﻿#Requires AutoHotkey v2.0
+updater := A_ScriptDir "\Updater.ahk"
+if FileExist(updater) {
+    updateResult := RunWait(
+        '"' A_AhkPath '" "' updater '" ' A_Pid,
+        ,
+        "Hide"
+    )
+    if (updateResult = 1)
+        ExitApp()
+}
+#Requires AutoHotkey v2.0
 #SingleInstance Force
 #Include libs/JSON.ahk
 #Include src/read.ahk
@@ -201,6 +211,7 @@ ExecuteAction(ActionName, *) {
             Click("Down")
             Click("Up")
             Click("Right Up")
+            Sleep(25)
             Send("{q Down}")
             Send("{q Up}")
             Send("{q Down}")
