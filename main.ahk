@@ -1,13 +1,3 @@
-updater := A_ScriptDir "\Updater.ahk"
-if FileExist(updater) {
-    updateResult := RunWait(
-        '"' A_AhkPath '" "' updater '" ' A_ProcessId,
-        ,
-        "Hide"
-    )
-    if (updateResult = 1)
-        ExitApp()
-}
 #Requires AutoHotkey v2.0
 #SingleInstance Force
 #Include libs/JSON.ahk
@@ -17,6 +7,17 @@ Persistent
 if (A_PtrSize != 8) {
     MsgBox("This script requires 64-bit AutoHotkey v2 because Roblox is a 64-bit process.", "RBX General Macro - Sniper Arena")
     ExitApp()
+}
+updater := A_ScriptDir "\Updater.ahk"
+if FileExist(updater) {
+    currentPID := DllCall("GetCurrentProcessId", "UInt")
+    updateResult := RunWait(
+        '"' A_AhkPath '" "' updater '" ' currentPID,
+        ,
+        "Hide"
+    )
+    if (updateResult = 1)
+        ExitApp()
 }
 Global LightMode := 0
 Global AllowedPlaceIds := [126042865144779, 81864505280935, 115517196855730, 114302148100793, 97351083183660, 90165746516953]
