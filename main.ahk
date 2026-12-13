@@ -1,7 +1,7 @@
 updater := A_ScriptDir "\Updater.ahk"
 if FileExist(updater) {
     updateResult := RunWait(
-        '"' A_AhkPath '" "' updater '" ' A_Pid,
+        '"' A_AhkPath '" "' updater '" ' A_ProcessId,
         ,
         "Hide"
     )
